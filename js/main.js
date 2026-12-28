@@ -2,29 +2,6 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-  const wall = $('.wall');
-  if (wall) {
-    wall.innerHTML = window.WORK.map(project => `
-      <a class="piece" href="${project.url}" target="_blank" rel="noopener" data-id="${project.id}">
-        <div class="shot"><img src="media/${project.id}.jpg" alt="${project.title}" loading="lazy"></div>
-        <div class="cap">
-          <div><h3>${project.title}</h3><span>View project</span></div>
-          <p>${project.text}</p>
-        </div>
-      </a>
-    `).join('');
-  }
-
-  const storyList = $('#story ol');
-  if (storyList) {
-    storyList.innerHTML = window.STORY.map(item => `
-      <li>
-        <div class="year">${item.year}</div>
-        <div class="tale"><h3>${item.title}</h3><p>${item.text}</p></div>
-      </li>
-    `).join('');
-  }
-
   const easel = $('.easel');
   let canvas = null;
   let context = null;
