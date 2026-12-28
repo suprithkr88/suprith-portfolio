@@ -111,7 +111,7 @@ h2 .paint + .paint { margin-top: -.04em; }
   .hero-left, .hero-right { position: relative; inset: auto; width: auto; margin: 22px var(--edge) 0; } .hero-left { gap: 18px; } .hero-right { margin-top: 34px; } .hero-right { font-size: 17px; }
   .work-top, .apps, .apps ul, .play { grid-template-columns: 1fr; } h2 { font-size: 13.4vw; } .hello h2 { font-size: 19vw; } .play h2 { font-size: 19vw; }
   .piece:nth-child(n) { grid-column: 1 / -1; margin-top: 0; } .cap { min-height: 116px; }
-  .story { --row: 276px; } .story li:nth-child(n) { width: 66%; } .easel { width: 100%; } .play-side { display: contents; } .play h2 { order: 0; } .play-side > p { order: 1; margin: 0; } .easel { order: 2; } .tubes { order: 3; } .play-acts { order: 4; margin-top: 0; }
+  .story { --row: 190px; --band: 58px; } .story ol { padding-bottom: 28px; } .story li:nth-child(n) { width: 100%; height: auto; min-height: var(--row); margin-left: 0; } .easel { width: 100%; } .play-side { display: contents; } .play h2 { order: 0; } .play-side > p { order: 1; margin: 0; } .easel { order: 2; } .tubes { order: 3; } .play-acts { order: 4; margin-top: 0; }
   .tubes button { width: 46px; height: 46px; } .tray-count, .tray #speed { display: none; } .tray button:not(#pause) { max-width: 120px; padding-inline: 10px; opacity: 1; }
 }
 
