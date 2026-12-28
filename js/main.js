@@ -403,6 +403,15 @@
     });
   }
 
+  const musicButton = $('#music');
+  if (musicButton && window.Music) {
+    musicButton.addEventListener('click', () => {
+      const on = window.Music.toggle();
+      musicButton.textContent = on ? 'Music on' : 'Music off';
+      musicButton.setAttribute('aria-pressed', String(on));
+    });
+  }
+
   const againButton = $('#again');
   if (againButton) {
     againButton.addEventListener('click', () => {
@@ -431,6 +440,7 @@
     window.Paint.render();
     window.Brushes.draw(window.Crew.agents);
     if (window.Sound) window.Sound.update(window.Crew.state.activity, time / 1000);
+    if (window.Music) window.Music.update();
     requestAnimationFrame(frame);
   }
   requestAnimationFrame(frame);
