@@ -82,6 +82,7 @@ h2 .paint + .paint { margin-top: -.04em; }
 .story li { height: var(--row); width: min(47%, 560px); } .story li:nth-child(odd) { margin-left: 7vw; } .story li:nth-child(even) { margin-left: auto; }
 .year { height: var(--band); display: flex; align-items: center; font: 400 clamp(38px, 4.7vw, 72px)/1 var(--display); color: var(--blue); }
 .tale { padding-top: 14px; } .tale h3 { font-size: clamp(20px, 1.8vw, 27px); line-height: 1.2; letter-spacing: -.015em; } .tale p { color: var(--soft); max-width: 44ch; margin-top: 4px; }
+.story .year, .story .tale h3, .story .tale p { color: var(--ink); }
 
 /* your turn */
 .play { padding: 14svh var(--edge); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 4vw; align-items: center; min-height: 100svh; }
