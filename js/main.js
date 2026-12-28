@@ -155,6 +155,7 @@
   let tourActive = true;
   let tourReady = false;
   let tourTarget = null;
+  let tourResumeAt = 0;
 
   function scrollImmediately(top) {
     const root = document.documentElement;
@@ -164,19 +165,21 @@
     root.classList.remove('touring');
   }
 
-  function stopTour(event) {
+  function yieldTour(event) {
     if (event.target?.closest?.('.tray')) return;
-    tourActive = false;
     if (tourTarget !== null) scrollImmediately(window.scrollY);
     tourTarget = null;
+    tourResumeAt = performance.now() + 1500;
   }
 
-  window.addEventListener('wheel', stopTour, { passive: true });
-  window.addEventListener('touchstart', stopTour, { passive: true });
-  document.addEventListener('pointerdown', stopTour, { passive: true });
-  document.addEventListener('focusin', stopTour);
+  window.addEventListener('wheel', yieldTour, { passive: true });
+  window.addEventListener('touchstart', yieldTour, { passive: true });
+  window.addEventListener('touchmove', yieldTour, { passive: true });
+  document.addEventListener('click', event => {
+    if (event.target?.closest?.('a[href^="#"]')) yieldTour(event);
+  });
   document.addEventListener('keydown', event => {
-    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stopTour(event);
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) yieldTour(event);
   });
 
   function buildTasks() {
@@ -338,7 +341,7 @@
   }
 
   function advanceTour() {
-    if (!tourActive || !tourReady || window.Crew.state.paused || document.hidden) return;
+    if (!tourActive || !tourReady || window.Crew.state.paused || document.hidden || performance.now() < tourResumeAt) return;
 
     const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
     if (tourTarget !== null) {
