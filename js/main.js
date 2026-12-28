@@ -152,9 +152,36 @@
   const $ = selector => document.querySelector(selector);
   const $$ = selector => [...document.querySelectorAll(selector)];
   let resizeTimer = 0;
+  let tourActive = true;
+  let tourReady = false;
+  let tourTarget = null;
+
+  function scrollImmediately(top) {
+    const root = document.documentElement;
+    root.classList.add('touring');
+    void root.offsetHeight;
+    window.scrollTo(0, top);
+    root.classList.remove('touring');
+  }
+
+  function stopTour(event) {
+    if (event.target?.closest?.('.tray')) return;
+    tourActive = false;
+    if (tourTarget !== null) scrollImmediately(window.scrollY);
+    tourTarget = null;
+  }
+
+  window.addEventListener('wheel', stopTour, { passive: true });
+  window.addEventListener('touchstart', stopTour, { passive: true });
+  document.addEventListener('pointerdown', stopTour, { passive: true });
+  document.addEventListener('focusin', stopTour);
+  document.addEventListener('keydown', event => {
+    if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) stopTour(event);
+  });
 
   function buildTasks() {
     window.Crew.reset();
+    tourTarget = null;
     window.Paint.clear();
     window.Paint.resize();
     window.Brushes.resize();
@@ -307,6 +334,26 @@
       if (doneElement) doneElement.textContent = String(done);
       if (totalElement) totalElement.textContent = String(total);
     };
+    tourReady = true;
+  }
+
+  function advanceTour() {
+    if (!tourActive || !tourReady || window.Crew.state.paused || document.hidden) return;
+
+    const maxScroll = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+    if (tourTarget !== null) {
+      if (Math.abs(scrollY - tourTarget) > 2) return;
+      tourTarget = null;
+    }
+    if (window.Crew.waiting()) return;
+    if (scrollY >= maxScroll - 2) {
+      const [done, total] = window.Crew.progress();
+      if (done === total) tourActive = false;
+      return;
+    }
+
+    tourTarget = Math.min(maxScroll, scrollY + innerHeight * 0.68);
+    window.scrollTo({ top: tourTarget, behavior: 'smooth' });
   }
 
   function clamp(value, min, max) {
@@ -320,6 +367,10 @@
     pauseButton.addEventListener('click', () => {
       window.Crew.state.paused = !window.Crew.state.paused;
       pauseButton.textContent = window.Crew.state.paused ? 'Play' : 'Pause';
+      if (window.Crew.state.paused && tourTarget !== null) {
+        tourTarget = null;
+        scrollImmediately(window.scrollY);
+      }
     });
   }
 
@@ -352,8 +403,11 @@
       speedIndex = 0;
       if (pauseButton) pauseButton.textContent = 'Pause';
       if (speedButton) speedButton.textContent = `${speeds[speedIndex]}×`;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      tourActive = false;
+      tourTarget = null;
+      scrollImmediately(0);
       buildTasks();
+      tourActive = true;
     });
   }
 
@@ -367,6 +421,7 @@
     const dt = Math.min(0.034, (time - previousTime) / 1000);
     previousTime = time;
     window.Crew.update(dt);
+    advanceTour();
     window.Paint.render();
     window.Brushes.draw(window.Crew.agents);
     if (window.Sound) window.Sound.update(window.Crew.state.activity, time / 1000);
