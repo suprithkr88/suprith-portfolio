@@ -1,5 +1,6 @@
 @font-face { font-family: 'Dela Gothic One'; src: url('../fonts/dela-gothic-one.woff2') format('woff2'); font-display: block; }
 :root {
+  color-scheme: only light;
   --canvas: #F1F2F0; --ink: #15161F; --soft: #4B4D5C; --blue: #1C2FD0; --yellow: #FFC20E; --white: #FBFBF7;
   --edge: clamp(20px, 3.6vw, 60px);
   --display: 'Dela Gothic One', 'Arial Black', sans-serif;
